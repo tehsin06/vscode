@@ -18,6 +18,9 @@ import headerEslint from 'eslint-plugin-header';
 headerEslint.rules.header.meta.schema = false;
 
 import * as localEslint from './.eslintplugin/index.ts';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ignores = fs.readFileSync(path.join(__dirname, '.eslint-ignore'), 'utf8')
